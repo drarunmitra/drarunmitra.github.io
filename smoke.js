@@ -1,7 +1,7 @@
 // Ink smoke: soft puffs drift on a swirling field, loosely gather into the icon, and take new colours from the cursor.
 (async()=>{const cv=document.querySelector('.a canvas'),g=cv.getContext('2d'),links=[...document.querySelectorAll('.a a')];
 const W=480,H=400,q=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;g.scale(D,D);
+const D=Math.min(devicePixelRatio||1,2);const TOP=84,VH=228;cv.width=W*D;cv.height=VH*D;g.scale(D,D);g.translate(0,-TOP);
 await document.fonts.load('900 220px "Font Awesome 6 Free"','\uf0ac');
 const rnd=(a,b)=>a+Math.random()*(b-a);
 // 36 pre-drawn soft puffs, one for each hue step
@@ -23,7 +23,7 @@ function shape(n){cur=n;const a=links[n];links.forEach(l=>l.classList.toggle('on
  for(const o2 of dots){const[x,y]=pts[Math.random()*pts.length|0];o2.tx=x+rnd(-2,2);o2.ty=y+rnd(-2,2);if(!still){o2.vx+=rnd(-2.2,2.2);o2.vy+=rnd(-2.6,1.4)}}
  base+=rnd(70,190);last=t}
 links.forEach((a,n)=>{a.onpointerenter=a.onfocus=()=>{const again=held;held=true;if(n!=cur||again)shape(n)};a.onpointerleave=a.onblur=()=>{held=false;last=t}});
-function move(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+function move(e){const r=cv.getBoundingClientRect(),s=Math.min(r.width/W,r.height/VH),x=(e.clientX-r.left-(r.width-W*s)/2)/s,y=(e.clientY-r.top)/s+TOP;
  const dx=p?x-p.x:0,dy=p?y-p.y:0;p={x,y,dx,dy};ink+=Math.hypot(dx,dy)*rnd(0,1.6);if(Math.random()<.04)ink+=rnd(60,200)} // new ink colour as you move
 cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);cv.addEventListener('pointerleave',()=>p=null);
 // Dot look: a tight grid of small solid dots, like the portrait.
