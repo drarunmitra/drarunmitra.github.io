@@ -1,0 +1,26 @@
+aside h2{text-align:center;margin-bottom:.75rem}
+.idea{display:none}body.ia .a,body.ib .b,body.ic .c{display:block}
+.say{text-align:center;min-height:3.2em;margin:.5rem auto;color:var(--warm)}
+.a canvas{display:block;width:100%;height:auto;border:0;position:static}
+.a ul,.c ul{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.a a{display:flex;gap:.7rem;align-items:center;padding:.65rem .8rem;border-bottom:2px dotted var(--chalk);background:rgb(29 33 64/.85);font-weight:700}
+.a a:hover,.a a:focus-visible,.a a.on{background:var(--warm);color:var(--night)}
+.row{margin-bottom:.9rem;background:rgb(29 33 64/.85);padding:.5rem .75rem;border-radius:1rem}
+.row h3{font-size:1rem}.row small{color:var(--warm);font-size:1rem;margin-left:.3rem}
+.row p{display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0 0}
+.row a{width:1.35rem;height:1.35rem;border-radius:50%;background:#3fb0c9;transition:transform .2s}
+.row:nth-of-type(2) a{background:#8fd16a}.row:nth-of-type(3) a{background:var(--warm)}.row:nth-of-type(4) a{background:#c9a6ff}
+.row a:hover,.row a:focus-visible{background:var(--hot)!important;transform:scale(1.5)}
+.more{display:flex;justify-content:center;flex-wrap:wrap;gap:1.25rem}.more a{border-bottom:2px dotted var(--chalk)}
+.c li{perspective:700px}
+.c a{display:grid;height:7.5rem;transform-style:preserve-3d;transition:transform .6s}
+.c span{grid-area:1/1;display:grid;place-content:center;justify-items:center;gap:.4rem;padding:.6rem;text-align:center;backface-visibility:hidden;background:rgb(29 33 64/.92);border:2px dotted var(--chalk)}
+.c i{font-size:1.6rem}.c .k{transform:rotateY(180deg);background:var(--warm);color:var(--night);font-weight:700}
+.c a:hover,.c a:focus-visible{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.c a{transition:none}}
+.a ul{margin-top:1rem}
+/* smoke: no box edge, the paint fades out softly */
+.a canvas{position:relative;inset:auto;z-index:0;width:120%;height:auto;margin:-6% -10%;touch-action:none;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.a ul{position:relative;z-index:1}
+@media(max-width:34rem){.a a{font-size:.95rem;gap:.5rem;padding:.65rem .5rem;white-space:nowrap}}
+.a canvas{margin-bottom:-14%}.a ul{margin-top:0}

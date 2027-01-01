@@ -1,0 +1,30 @@
+:root{--night:#1d2140;--glass:rgb(29 33 64/.55);--chalk:#fbf6ee;--hot:#ff5d4d;--warm:#f2b134}
+*{box-sizing:border-box;margin:0}
+body{color:var(--chalk);font:1.075rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--night);min-height:100vh;display:grid;align-items:center}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1}
+.page{width:100%;max-width:74rem;margin:auto;padding:2rem 1.25rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28rem);gap:3rem;align-items:center}
+main{background:var(--glass);border-radius:2rem;padding:2.5rem;text-shadow:0 1px 6px var(--night)}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(2.5rem,6vw,4.25rem);margin:1.25rem 0 1rem}
+h2{font-size:1.25rem}
+p{max-width:34rem;margin-bottom:1rem}
+img{width:7rem;height:7rem;border-radius:50%;object-fit:cover;border:3px solid var(--chalk)}
+ul{list-style:none;padding:0}
+a{color:var(--chalk);text-decoration:none}
+a:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+.flower{position:relative;width:100%;max-width:28rem;aspect-ratio:1;margin:auto}
+.flower svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--glass);stroke:var(--chalk);stroke-width:.5}
+.flower h2{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:6rem;text-align:center}
+.flower li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.flower a{display:grid;place-content:center;justify-items:center;gap:.35rem;width:6.6rem;height:6.6rem;border-radius:50%;background:rgb(29 33 64/.9);border:2px solid var(--chalk);font-size:.85rem;line-height:1.15;text-align:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s}
+.flower i{font-size:1.6rem}
+.flower a:hover,.flower a:focus-visible{background:var(--hot);color:var(--night);transform:scale(1.18)}
+.find{margin-top:1.5rem;text-align:center}
+.find ul{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.find a{display:grid;justify-items:center;gap:.4rem;width:4.2rem;font-size:.72rem}
+.find i{display:grid;place-items:center;width:3.1rem;height:3.1rem;font-size:1.35rem;background:var(--chalk);color:var(--night);transform:rotate(45deg);border-radius:.7rem;transition:transform .35s,background .2s}
+.find i::before{transform:rotate(-45deg)}
+.find span{margin-top:.35rem;text-shadow:0 1px 4px var(--night)}
+.find a:hover i,.find a:focus-visible i{transform:rotate(405deg);background:var(--warm)}
+@media(max-width:58rem){.page{grid-template-columns:minmax(0,1fr);max-width:38rem}main{padding:1.5rem}.flower{max-width:22rem}.flower a{width:5.4rem;height:5.4rem;font-size:.75rem}.flower i{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

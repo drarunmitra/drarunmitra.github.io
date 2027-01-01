@@ -1,0 +1,128 @@
+.pick{position:fixed;top:.75rem;right:.75rem;display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-end}
+.pick button{font:inherit;font-size:.85rem;background:var(--night);color:var(--chalk);border:1px solid var(--chalk);padding:.2rem .6rem;cursor:pointer}
+.pick [aria-pressed=true]{background:var(--chalk);color:var(--night)}
+.tree{display:none}
+/* 2: contact tracing tree */
+.s2 .flower svg{display:none}.s2 .flower .tree{display:block;fill:none;stroke-width:.6;stroke-dasharray:1.5 1.5}
+.s2 .flower li:nth-child(1){--x:24%!important;--y:20%!important}.s2 .flower li:nth-child(2){--x:80%!important;--y:26%!important}
+.s2 .flower li:nth-child(3){--x:18%!important;--y:62%!important}.s2 .flower li:nth-child(4){--x:84%!important;--y:66%!important}
+.s2 .flower li:nth-child(5){--x:48%!important;--y:88%!important}.s2 .flower li:nth-child(6){--x:55%!important;--y:8%!important}
+.s2 .flower h2{display:grid;place-content:center;width:8rem;height:8rem;border-radius:50%;background:var(--hot);color:var(--night);box-shadow:0 0 0 .6rem rgb(255 93 77/.25)}
+.s2 .flower a{width:5.6rem;height:5.6rem;border-color:var(--warm);font-size:.75rem}
+.s2 .find i{transform:none;border-radius:50%;background:none;color:var(--chalk);border:2px dashed var(--chalk)}.s2 .find i::before{transform:none}
+.s2 .find a:hover i{background:var(--warm);color:var(--night)}
+/* 3: floor tiles */
+.s3 .flower,.s4 .flower{aspect-ratio:auto}.s3 .flower svg,.s4 .flower svg{display:none}
+.s3 .flower h2,.s4 .flower h2{position:static;transform:none;width:auto;margin-bottom:1rem}
+.s3 .flower li,.s4 .flower li{position:static;transform:none}
+.s3 .flower ul{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+.s3 .flower a{width:100%;height:7.5rem;border:0;border-radius:0;background:#8f3b24;position:relative;overflow:hidden;font-size:1rem}
+.s3 .flower a::before,.s3 .flower a::after{content:"";position:absolute;width:4.5rem;height:4.5rem;border:3px solid var(--chalk);border-radius:50%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.s3 .flower a::before{left:-2.25rem;top:-2.25rem}.s3 .flower a::after{right:-2.25rem;bottom:-2.25rem}
+.s3 .flower a:hover{transform:none}.s3 .flower a:hover::before{transform:translate(100%,0)}.s3 .flower a:hover::after{transform:translate(-100%,0)}
+.s3 .find ul{gap:0;flex-wrap:nowrap;background:var(--chalk);padding:.4rem;border-radius:3rem}
+.s3 .find i{transform:none;color:var(--night)}.s3 .find i::before{transform:none}.s3 .find span{color:var(--night);text-shadow:none;margin:0}.s3 .find a{gap:0}
+.s3 .find a:hover i{transform:translateY(-.9rem) scale(1.25);background:var(--warm);border-radius:50%}
+/* 4: train line */
+.s4 .flower ul{position:relative}
+.s4 .flower ul::before{content:"";position:absolute;left:1.35rem;top:1.5rem;bottom:1.5rem;width:.5rem;background:var(--warm)}
+.s4 .flower a{position:relative;display:flex;justify-content:flex-start;align-items:center;gap:1rem;width:100%;height:auto;padding:.5rem 0;border:0;border-radius:2rem;background:none;font-size:1.35rem;font-weight:700;text-align:left}
+.s4 .flower i{display:grid;place-items:center;width:3.2rem;height:3.2rem;font-size:1.2rem;border-radius:50%;background:var(--chalk);color:var(--night);border:4px solid var(--warm)}
+.s4 .flower a:hover{background:none;color:var(--warm);transform:translateX(.8rem)}.s4 .flower a:hover i{background:var(--hot);border-color:var(--chalk)}
+.s4 .find{text-align:left}.s4 .find ul{justify-content:flex-start}
+.s4 .find i{transform:none;background:none;color:var(--chalk)}.s4 .find i::before{transform:none}.s4 .find a:hover i{color:var(--night);background:var(--chalk)}
+.s4 .flower h2{text-align:left}
+/* 5: dot portrait in the middle, links around it */
+.face{display:none}
+.s5 main img{display:none}
+.s5 .flower svg{display:none}
+.s5 .flower .face{display:block;position:absolute;inset:20%;width:60%;height:60%}
+.s5 .flower h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.s5 .flower li:nth-child(1){--y:7%!important}.s5 .flower li:nth-child(4){--y:93%!important}
+.s5 .flower li:nth-child(2),.s5 .flower li:nth-child(3){--x:87%!important}.s5 .flower li:nth-child(5),.s5 .flower li:nth-child(6){--x:13%!important}
+.s5 .flower li:nth-child(2),.s5 .flower li:nth-child(6){--y:28%!important}.s5 .flower li:nth-child(3),.s5 .flower li:nth-child(5){--y:72%!important}
+.s5 .flower a{width:5.2rem;height:5.2rem;font-size:.72rem;border:2px dotted var(--chalk)}
+.s5 .find i{transform:none;border-radius:50%;background:none;color:var(--chalk);border:3px dotted var(--warm)}.s5 .find i::before{transform:none}
+.s5 .find a:hover i{background:var(--warm);color:var(--night)}
+/* static tiles: nothing moves, only the colour changes on hover */
+.s3 .flower a,.s3 .flower a::before,.s3 .flower a::after,.s3 .find i{transition:none}
+.s3 .flower a:hover,.s3 .flower a:focus-visible{background:var(--hot);transform:none}
+.s3 .flower a:hover::before,.s3 .flower a:hover::after{transform:none}
+.s3 .find a:hover i,.s3 .find a:focus-visible i{transform:none}
+@media(max-width:34rem){.s3 .find ul{flex-wrap:wrap;border-radius:1.5rem;row-gap:.6rem}}
+@media(max-width:34rem){.s3 .find ul{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}}
+/* name with photo on its right */
+header{display:flex;align-items:center;gap:1.5rem;margin-bottom:1rem}
+header h1{margin:0;font-size:clamp(2.1rem,5vw,3.75rem)}
+header img{flex:none}
+@media(max-width:34rem){header{gap:.75rem}header img{width:5rem;height:5rem}}
+/* work tiles: night blue with dotted chalk edges */
+.s3 .flower a{background:rgb(29 33 64/.9);border:2px dotted var(--chalk)}
+.s3 .flower a::before,.s3 .flower a::after{display:none}
+.s3 .flower a:hover,.s3 .flower a:focus-visible{background:var(--hot);color:var(--night)}
+/* find me: dotted gold rings */
+.s3 .find ul{background:none;padding:0;gap:.5rem;flex-wrap:wrap}
+.s3 .find i{color:var(--chalk);border-radius:50%;border:3px dotted var(--warm)}
+.s3 .find span{color:var(--chalk);text-shadow:0 1px 4px var(--night);margin-top:.35rem}
+.s3 .find a{gap:.4rem}
+.s3 .find a:hover i,.s3 .find a:focus-visible i{background:var(--warm);color:var(--night);border-radius:50%}
+.s3 .find i{background:none}.s3 .find a:hover i,.s3 .find a:focus-visible i{background:var(--warm)}
+/* bigger name and photo; find me sits under the bio */
+header{justify-content:space-between;margin-bottom:1.5rem}
+header h1{font-size:clamp(2.1rem,6.4vw,5rem)}
+header img{width:12rem;height:12rem}
+main .find{text-align:left;margin-top:2rem}
+main .find ul{justify-content:flex-start}
+@media(max-width:58rem){header img{width:9rem;height:9rem}}
+@media(max-width:34rem){header img{width:6.5rem;height:6.5rem}}
+header img{order:-1}header{justify-content:flex-start}
+/* dot portrait in place of the photo */
+header .portrait{position:static;order:-1;flex:none;width:12rem;height:12rem;border-radius:50%;border:3px solid var(--chalk);z-index:auto}
+@media(max-width:58rem){header .portrait{width:9rem;height:9rem}}
+@media(max-width:34rem){header .portrait{width:6.5rem;height:6.5rem}}
+/* name in dots */
+header h1{position:relative}header h1:has(canvas){color:transparent;text-shadow:none}
+header h1 span{display:block;white-space:nowrap}
+header h1 canvas{position:absolute;inset:auto;left:-24px;top:-24px;z-index:1;touch-action:pan-y}
+/* wide screens: fit everything in one view, with no scroll */
+@media(min-width:58.01rem){
+ body{min-height:100vh;min-height:100dvh}
+ .page{padding-block:.5rem}
+ main{padding-block:.5rem}
+ aside{align-self:center}
+ .a canvas{display:block;width:min(120%,68vh);margin:-7vh auto -9vh}
+}
+@media(min-width:58.01rem) and (max-height:52rem){
+ header{margin-bottom:.75rem}
+ header h1{font-size:min(6.4vw,10vh,5rem)}
+ header img,header .portrait{width:min(12rem,23vh);height:min(12rem,23vh)}
+ body{font-size:min(1.075rem,2.5vh)}
+ p{margin-bottom:.6rem}
+ main .find{margin-top:.75rem}
+ .a a{padding-block:.45rem}
+}
+/* more air between the bio and find me */
+main .find{margin-top:2.5rem}
+@media(min-width:58.01rem) and (max-height:52rem){main .find{margin-top:min(2rem,4vh)}}
+/* light version */
+html[data-theme=light]{--night:#f6f2ea;--chalk:#1d2140;--warm:#a85d00;--hot:#c62f22;--glass:rgb(246 242 234/.6)}
+html[data-theme=light] .a a{background:transparent}
+html[data-theme=light] .a a:hover,html[data-theme=light] .a a:focus-visible,html[data-theme=light] .a a.on{background:#f2b134;color:#1d2140}
+html[data-theme=light] main,html[data-theme=light] .find span{text-shadow:none}
+.theme{position:fixed;top:.75rem;right:.75rem;z-index:2;width:2.6rem;height:2.6rem;border-radius:50%;border:2px dotted var(--chalk);background:var(--night);color:var(--chalk);font-size:1.1rem;cursor:pointer}
+/* grey shapes, with its own button beside the light/dark one */
+.theme.gray{right:4rem}
+.theme[aria-pressed=true]{background:var(--chalk);color:var(--night)}
+html[data-shape=grey] .a canvas{filter:grayscale(1) contrast(1.15)}
+html[data-shape=grey][data-theme=light] .a canvas{filter:grayscale(1) brightness(.7) contrast(1.15)}
+.theme.look{right:7.25rem}
+/* portrait is a cut-out print: no circle, no border */
+header .portrait{border:0;border-radius:0;width:15rem;height:15rem}
+@media(max-width:58rem){header .portrait{width:11rem;height:11rem}}
+@media(max-width:34rem){header .portrait{width:8rem;height:8rem}}
+@media(min-width:58.01rem) and (max-height:52rem){header .portrait{width:min(15rem,30vh);height:min(15rem,30vh)}}
+/* one accent colour for both columns, in both themes */
+html,html[data-theme=light]{--warm:#f2b134}
+.s3 .find a:hover i,.s3 .find a:focus-visible i,.a a:hover,.a a:focus-visible,.a a.on{background:var(--warm);color:#1d2140}
+.find a:focus-visible,.a a:focus-visible,.theme:focus-visible{outline-color:var(--chalk)}
+html .a a{border-bottom:3px dotted var(--warm)}
