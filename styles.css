@@ -126,3 +126,20 @@ html,html[data-theme=light]{--warm:#f2b134}
 .s3 .find a:hover i,.s3 .find a:focus-visible i,.a a:hover,.a a:focus-visible,.a a.on{background:var(--warm);color:#1d2140}
 .find a:focus-visible,.a a:focus-visible,.theme:focus-visible{outline-color:var(--chalk)}
 html .a a{border-bottom:3px dotted var(--warm)}
+/* short windows (zoomed browsers, small laptops): the whole layout shrinks with the window */
+body{overflow-x:clip}
+@media(min-width:58.01rem){
+ html{font-size:clamp(9px,min(2.4vh,1.45vw),16px)}
+ .page{gap:2rem;padding-block:0}
+ main{padding-block:0}
+ p{margin-bottom:.5rem;line-height:1.5}
+ header{margin-bottom:.5rem}
+ header img,header .portrait{width:min(15rem,30vh);height:min(15rem,30vh)}
+ header h1{font-size:min(5rem,10vh,5.6vw)}
+ main .find{margin-top:min(2rem,3.5vh)}
+ .find ul{margin-top:.4rem}
+ .find i{width:2.8rem;height:2.8rem}
+ .a canvas{width:min(115%,62vh);margin:-7vh auto -8vh}
+ .a ul{gap:.3rem}
+ .a a{padding-block:.4rem;line-height:1.4}
+}
